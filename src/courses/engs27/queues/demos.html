@@ -1,0 +1,87 @@
+  <h1>Waiting in line</h1>
+  <p class="lede">Simulations for ENGS 27, Lecture 25. Time runs in one-minute steps. Each minute a customer arrives with some probability, and a clerk who is serving someone finishes with some probability. Speed the clock up to watch the long-run averages settle.</p>
+
+  <!-- ======================= Utilization ======================= -->
+  <section id="util" aria-labelledby="util-title">
+    <h2 id="util-title">How long is the line?</h2>
+    <p class="intro">One clerk finishes a customer with probability 0.10 per minute. Raise the arrival probability and the utilization ρ, the fraction of time the clerk is busy, approaches 1. The expected number in the system is ρ/(1 − ρ), which explodes as ρ nears 1.</p>
+    <div class="layout">
+      <div class="stack">
+        <div class="stage"><canvas data-u="line" width="720" height="90" aria-label="The clerk and the line"></canvas></div>
+        <div class="stage"><canvas data-u="trace" width="720" height="200" aria-label="Number in the system over time"></canvas></div>
+      </div>
+      <div class="side">
+        <div>
+          <label for="u-rho">Utilization ρ = <output class="big" data-u="rhoOut">0.80</output></label>
+          <input type="range" style="width:100%" id="u-rho" data-u="rho" min="0.10" max="0.97" step="0.01" value="0.80">
+        </div>
+        <div class="controls">
+          <button class="btn primary" data-u="play">Play</button>
+          <button class="btn" data-u="reset">Reset averages</button>
+        </div>
+        <div class="row">
+          <span class="field"><label for="u-speed">Speed</label>
+            <input type="range" id="u-speed" data-u="speed" min="0" max="100" value="20"></span>
+          <span class="stat" style="color:var(--muted)">Minutes <strong data-u="time">0</strong></span>
+        </div>
+        <div class="results">
+          <div class="result"><span class="name">Average number in the system</span><span class="value" data-u="L">0.00</span><span class="theory" data-u="Lth">theory 4.00</span></div>
+        </div>
+        <p class="hint">At high utilization the average takes a long time to settle: the line has long memory. Speed up the clock.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Two clerks or one ======================= -->
+  <section id="pool" aria-labelledby="pool-title">
+    <h2 id="pool-title">Two clerks or one</h2>
+    <p class="intro">The same customers, arriving with probability 0.08 per minute, served three ways: two clerks with separate lines, each finishing with probability 0.05; the same two clerks sharing one line; and one clerk who works twice as fast.</p>
+    <div class="layout">
+      <div class="stage"><canvas data-p="lines" width="720" height="330" aria-label="Three ways of serving the same customers"></canvas></div>
+      <div class="side">
+        <div class="controls">
+          <button class="btn primary" data-p="play">Play</button>
+          <button class="btn" data-p="reset">Reset averages</button>
+        </div>
+        <div class="row">
+          <span class="field"><label for="p-speed">Speed</label>
+            <input type="range" id="p-speed" data-p="speed" min="0" max="100" value="20"></span>
+          <span class="stat" style="color:var(--muted)">Minutes <strong data-p="time">0</strong></span>
+        </div>
+        <label class="field" style="color:var(--ink)"><input type="checkbox" data-p="choose"> Customers join the shorter of the two separate lines</label>
+        <p class="hint" style="margin-top:-.5rem">Average time in the system, in minutes.</p>
+        <div class="results">
+          <div class="result"><span class="name">Two clerks, two lines</span><span class="value" data-p="w0">–</span><span class="theory" data-p="t0">theory 100</span></div>
+          <div class="result"><span class="name">Two clerks, one shared line</span><span class="value" data-p="w1">–</span><span class="theory">theory 56</span></div>
+          <div class="result"><span class="name">One fast clerk</span><span class="value" data-p="w2">–</span><span class="theory">theory 50</span></div>
+        </div>
+        <p class="hint">With the box ticked, customers choose their line, and two separate lines start to behave like one shared line.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Variability ======================= -->
+  <section id="vary" aria-labelledby="vary-title">
+    <h2 id="vary-title">The cost of variability</h2>
+    <p class="intro">Two single-clerk lines with the same customers and the same average service time, 10 minutes. On top, the clerk finishes with probability 0.10 each minute, so services vary. Below, every service takes exactly 10 minutes. Kingman's formula says the regular clerk's customers wait about half as long in line.</p>
+    <div class="layout">
+      <div class="stage"><canvas data-v="lines" width="720" height="230" aria-label="Random and regular service"></canvas></div>
+      <div class="side">
+        <div class="controls">
+          <button class="btn primary" data-v="play">Play</button>
+          <button class="btn" data-v="reset">Reset averages</button>
+        </div>
+        <div class="row">
+          <span class="field"><label for="v-speed">Speed</label>
+            <input type="range" id="v-speed" data-v="speed" min="0" max="100" value="20"></span>
+          <span class="stat" style="color:var(--muted)">Minutes <strong data-v="time">0</strong></span>
+        </div>
+        <p class="hint" style="margin-top:-.5rem">Average wait in line before service starts, in minutes.</p>
+        <div class="results">
+          <div class="result"><span class="name">Variable service</span><span class="value" data-v="w0">–</span><span class="theory">mean 10</span></div>
+          <div class="result"><span class="name">Regular service</span><span class="value" data-v="w1">–</span><span class="theory">mean 10</span></div>
+          <div class="result"><span class="name">Ratio, regular to variable</span><span class="value" data-v="ratio">–</span><span class="theory">about 0.5</span></div>
+        </div>
+      </div>
+    </div>
+  </section>

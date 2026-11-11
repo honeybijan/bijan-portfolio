@@ -1,0 +1,38 @@
+  <h1>The giant component</h1>
+  <p class="lede">A random graph on 200 vertices, where each possible edge is present independently with probability p, so each vertex has about d = 199p neighbors on average. Slide d upward. Below d = 1 the graph is dust: small pieces, none of them large. Just past d = 1, one component suddenly takes over. For ENGS 27, Lectures 13 and 14.</p>
+
+  <section id="giant" aria-labelledby="giant-title">
+    <h2 id="giant-title">Watch it appear</h2>
+    <p class="intro">The largest component is drawn in orange. Each edge has its own fixed random number and appears once p passes it, so raising d only ever adds edges, exactly as in the lecture's picture of a growing graph.</p>
+    <div class="layout">
+      <div>
+        <div class="stage">
+          <canvas data-rg="graph" width="720" height="560" aria-label="Random graph drawing"></canvas>
+        </div>
+        <div class="legend" style="margin-top:.6rem">
+          <span><span class="swatch" style="background:var(--accent)"></span>largest component</span>
+          <span><span class="swatch" style="background:var(--muted)"></span>everything else</span>
+        </div>
+      </div>
+      <div class="side">
+        <div>
+          <label for="rg-d">Average degree d = <output class="big" data-rg="dOut">0.00</output></label>
+          <input type="range" class="wide" id="rg-d" data-rg="d" min="0" max="8" step="0.01" value="0.5">
+        </div>
+        <div class="controls">
+          <button class="btn primary" data-rg="play">Sweep up</button>
+          <button class="btn" data-rg="new">New random graph</button>
+        </div>
+        <div class="stats">
+          <span class="stat">Largest component <strong data-rg="big">0</strong> of 200</span>
+          <span class="stat">Edges <strong data-rg="edges">0</strong></span>
+          <span class="stat">Isolated vertices <strong data-rg="iso">0</strong></span>
+          <span class="stat">Connected <strong data-rg="conn">no</strong></span>
+        </div>
+        <div class="stage">
+          <canvas data-rg="chart" width="420" height="250" aria-label="Fraction of vertices in the largest component against d"></canvas>
+        </div>
+        <p class="hint">The curve is the prediction from branching processes: for d &gt; 1 the giant component holds the fraction s that solves s = 1 − e<sup>−ds</sup>. Dots are this graph. The two dashed lines mark d = 1, where the giant component appears, and d = ln 200 ≈ 5.3, where the graph becomes connected.</p>
+      </div>
+    </div>
+  </section>

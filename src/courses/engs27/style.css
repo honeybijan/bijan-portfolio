@@ -1,4 +1,4 @@
-/* ENGS 27 · Lecture 27 demos. Every rule is scoped under .engs27-demos so the
+/* ENGS 27 demos (random graphs, queues, neural nets). Every rule is scoped under .engs27-demos so the
    page can be dropped into an existing site template without clashing. */
 .engs27-demos {
   --bg: #eef2f6;
@@ -120,3 +120,19 @@
   .engs27-demos .cell { transition: none; }
   .engs27-demos .cell.flipped { transform: none; }
 }
+
+/* Random graphs page */
+.engs27-demos .legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; color: var(--muted); font-size: .95rem; }
+.engs27-demos .swatch { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .35rem; vertical-align: -0.05rem; }
+.engs27-demos input[type=range].wide { width: 100%; }
+.engs27-demos .big { font-size: 1.35rem; font-weight: 700; color: var(--ink); }
+
+/* Queues page */
+.engs27-demos .results { display: grid; gap: .5rem; }
+.engs27-demos .result { display: grid; grid-template-columns: 1fr auto auto; gap: .75rem; align-items: baseline;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .55rem .8rem; }
+.engs27-demos .result .name { color: var(--ink); }
+.engs27-demos .result .value { font-size: 1.3rem; font-weight: 700; color: var(--ink); min-width: 4.5ch; text-align: right; }
+.engs27-demos .result .theory { color: var(--muted); font-size: .9rem; min-width: 8ch; text-align: right; }
+.engs27-demos input[type=checkbox] { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+.engs27-demos .stack { display: flex; flex-direction: column; gap: 1rem; }

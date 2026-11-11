@@ -10,6 +10,7 @@ import CV from './pages/CV';
 import Teaching from './pages/Teaching';
 import Textbook from './pages/Textbook';
 import ENGS27 from './pages/ENGS27';
+import ENGS27Demo from './pages/ENGS27Demo';
 
 function App() {
   return (
@@ -21,7 +22,7 @@ function App() {
           <Route path="/Research" element={<Research />} />
           <Route path="/Teaching" element={<Teaching />} />
           <Route path="/Teaching/ENGS27" element={<ENGS27 />} />
-          <Route path="/Teaching/ENGS27/neuralnets" element={<Navigate to="/Teaching/ENGS27" replace />} />
+          <Route path="/Teaching/ENGS27/:demo" element={<ENGS27Demo />} />
           <Route path="/Textbook" element={<Textbook />} />
           <Route path="/SideProjects" element={<SideProjects />} />
           <Route path="/Running" element={<Running />} />
