@@ -1,10 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, ArrowRight } from "lucide-react";
+import { BookOpen, ArrowRight, Play } from "lucide-react";
 import { motion } from "framer-motion";
 
 const TeachingCard = ({ course, index = 0 }) => {
-  const { number, title, institution, years, description, downloads, textbookPath } = course;
+  const { number, title, institution, years, description, downloads, textbookPath, page } = course;
   const hasDownloads = downloads?.notes || downloads?.homeworks;
 
   return (
@@ -35,6 +35,18 @@ const TeachingCard = ({ course, index = 0 }) => {
           <span className="flex items-center gap-2.5 text-sm font-medium text-[#E8DFD0]">
             <BookOpen className="w-4 h-4 text-[#B26450]" />
             Free textbook: <span className="italic">Principles of Causality</span>
+          </span>
+          <ArrowRight className="w-4 h-4 text-[#B26450] group-hover:translate-x-0.5 transition-transform" />
+        </Link>
+      )}
+      {page && (
+        <Link
+          to={page.path}
+          className="flex items-center justify-between gap-3 rounded-lg bg-[#243336] px-4 py-3 hover:bg-[#3a525c] transition-colors group"
+        >
+          <span className="flex items-center gap-2.5 text-sm font-medium text-[#E8DFD0]">
+            <Play className="w-4 h-4 text-[#B26450]" />
+            <span>{page.label} <span className="italic">{page.title}</span></span>
           </span>
           <ArrowRight className="w-4 h-4 text-[#B26450] group-hover:translate-x-0.5 transition-transform" />
         </Link>

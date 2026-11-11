@@ -1,0 +1,137 @@
+  <h1>Machines from simple parts</h1>
+  <p class="lede">Interactive demos for ENGS 27, Lecture 27. Each one is a grid of simple parts that only look at their neighbors: a fixed rule, the same grid with randomness, and finally a network that learns its connections.</p>
+
+  <!-- ============================ Rule 110 ============================ -->
+  <section id="rule110" aria-labelledby="rule110-title">
+    <h2 id="rule110-title">Rule 110</h2>
+    <p class="intro">A row of cells, each on or off. Every step, each cell looks at itself and its two neighbors and follows one of 8 entries in a table. Time runs downward. Rule 110 can carry out any computation.</p>
+    <div class="layout">
+      <div>
+        <div class="stage">
+          <canvas data-r110="start" width="640" height="16" aria-label="Starting row. Click cells to toggle them."></canvas>
+          <canvas data-r110="history" width="640" height="400" aria-label="Rule 110, space-time diagram"></canvas>
+        </div>
+        <p class="hint">Click the top strip to toggle cells in the starting row.</p>
+      </div>
+      <div class="side">
+        <div class="controls">
+          <button class="btn primary" data-r110="play">Play</button>
+          <button class="btn" data-r110="step">Step</button>
+          <button class="btn" data-r110="single">One cell</button>
+          <button class="btn" data-r110="random">Random row</button>
+        </div>
+        <div class="row">
+          <span class="field"><label for="r110-rule">Rule</label>
+            <input type="number" id="r110-rule" data-r110="rule" min="0" max="255" value="110"></span>
+          <span class="field"><label for="r110-speed">Speed</label>
+            <input type="range" id="r110-speed" data-r110="speed" min="0" max="100" value="70"></span>
+        </div>
+        <div>
+          <div class="ruletable" data-r110="table" aria-label="Rule table"></div>
+          <p class="hint">Each tile shows three neighbors on top and the cell's next state below. Click a tile to change the rule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= Game of Life ========================= -->
+  <section id="life" aria-labelledby="life-title">
+    <h2 id="life-title">Conway's Game of Life</h2>
+    <p class="intro">A live cell with two or three live neighbors survives, a dead cell with exactly three comes alive, and everything else dies. The glider gun below fires a new glider every 30 generations, forever.</p>
+    <div class="layout">
+      <div>
+        <div class="stage">
+          <canvas data-life="grid" width="768" height="480" aria-label="Game of Life grid. Click or drag to draw cells."></canvas>
+        </div>
+        <p class="hint">Click or drag to draw or erase cells, even while it runs.</p>
+      </div>
+      <div class="side">
+        <div class="controls">
+          <button class="btn primary" data-life="play">Play</button>
+          <button class="btn" data-life="step">Step</button>
+          <button class="btn" data-life="clear">Clear</button>
+        </div>
+        <div class="row">
+          <span class="field"><label for="life-preset">Start from</label>
+            <select id="life-preset" data-life="preset">
+              <option value="gun">Glider gun</option>
+              <option value="glider">One glider</option>
+              <option value="rpent">R-pentomino</option>
+              <option value="soup">Random soup</option>
+            </select></span>
+          <span class="field"><label for="life-speed">Speed</label>
+            <input type="range" id="life-speed" data-life="speed" min="1" max="40" value="12"></span>
+        </div>
+        <div class="stats">
+          <span class="stat">Generation <strong data-life="gen">0</strong></span>
+          <span class="stat">Live cells <strong data-life="pop">0</strong></span>
+        </div>
+        <p class="hint">The R-pentomino is five cells that take over a thousand generations to settle down.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== Ising =========================== -->
+  <section id="ising" aria-labelledby="ising-title">
+    <h2 id="ising-title">The Ising model</h2>
+    <p class="intro">Each square is a tiny magnet, up or down, and neighbors prefer to agree. Metropolis–Hastings flips one spin at a time, accepting flips that raise the energy with probability e<sup>−ΔE/T</sup>. Cold, the grid becomes a magnet. Hot, it is noise. Near T ≈ 2.27 there are regions of every size.</p>
+    <div class="layout">
+      <div>
+        <div class="stage">
+          <canvas data-ising="grid" width="480" height="480" aria-label="Ising model. Click or drag to paint spins."></canvas>
+        </div>
+        <p class="hint">Click or drag to paint spins, then watch the region melt or grow.</p>
+      </div>
+      <div class="side">
+        <div class="controls">
+          <button class="btn primary" data-ising="play">Play</button>
+          <button class="btn" data-ising="hot">Random start</button>
+          <button class="btn" data-ising="cold">All up</button>
+        </div>
+        <div class="row">
+          <span class="field"><label for="ising-temp">Temperature <output data-ising="tempOut">2.27</output></label>
+            <input type="range" id="ising-temp" data-ising="temp" min="0.5" max="5" step="0.01" value="2.27"></span>
+          <button class="btn" data-ising="critical">Set to 2.27</button>
+        </div>
+        <div class="stats">
+          <span class="stat">Magnetization <strong data-ising="mag">0.00</strong></span>
+          <span class="stat">Sweeps <strong data-ising="sweeps">0</strong></span>
+        </div>
+        <p class="hint">Magnetization is the average spin, from −1 (all down) to +1 (all up).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== Hopfield ========================== -->
+  <section id="hopfield" aria-labelledby="hopfield-title">
+    <h2 id="hopfield-title">A memory that heals itself</h2>
+    <p class="intro">This Hopfield network has 49 neurons, one per square, and has stored the letters H, T and O. Click squares to damage the picture, then press Play. Each step, one neuron (outlined) takes the sign of the weighted votes of the others. The energy can only go down, so the network rolls downhill into the nearest memory.</p>
+    <div class="layout">
+      <div class="board" data-hop="board" role="grid" aria-label="Hopfield network, 7 by 7 neurons"></div>
+      <div class="side">
+        <p class="status" data-hop="status" aria-live="polite">Click squares to flip them, then press Play.</p>
+        <div class="controls">
+          <button class="btn primary" data-hop="play">Play</button>
+          <button class="btn" data-hop="step">Step</button>
+          <button class="btn" data-hop="scramble">Scramble</button>
+        </div>
+        <div class="row">
+          <span class="field"><label for="hop-noise">Squares to scramble <output data-hop="noiseOut">12</output></label>
+            <input type="range" id="hop-noise" data-hop="noise" min="1" max="24" value="12"></span>
+          <span class="field"><label for="hop-speed">Speed</label>
+            <input type="range" id="hop-speed" data-hop="speed" min="0" max="100" value="55"></span>
+        </div>
+        <div>
+          <div class="memories" data-hop="memories"></div>
+          <p class="hint">The stored memories. Click one to start from it.</p>
+        </div>
+        <div class="energy">
+          <div class="energy-head"><span>Energy</span><strong data-hop="energy">0</strong></div>
+          <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-label="Energy over time">
+            <polyline data-hop="line" fill="none" stroke="var(--on)" stroke-width="2.5" vector-effect="non-scaling-stroke" points=""></polyline>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <p class="hint">The weights come from Hebb's rule: the connection between two neurons is the number of stored letters in which they agree, minus the number in which they disagree. Damage too many squares and the network can settle into another letter, an inverted letter, or a blend that was never stored.</p>
+  </section>
