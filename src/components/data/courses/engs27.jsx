@@ -10,7 +10,7 @@ export const engs27 = {
       title: "interactive demos",
     },
     downloads: {
-      notes: null,
+      notes: "/ENGS_27_Notes.pdf",
       homeworks: null,
     },
   };

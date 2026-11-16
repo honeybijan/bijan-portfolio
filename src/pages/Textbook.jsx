@@ -45,7 +45,7 @@ export default function Textbook() {
     <div className="bg-[#CDDACA] min-h-screen">
       <PageMeta
         title="Principles of Causality — Free Causal Inference Textbook | Bijan Mazaheri"
-        description="A free 149-page textbook on causal inference for scientists and engineers: randomized controlled trials, structural causal models, effect estimation, and causal discovery. Read online or download the PDF."
+        description="A free 153-page textbook on causal inference for scientists and engineers: randomized controlled trials, structural causal models, effect estimation, and causal discovery. Read online or download the PDF."
       />
       {/* Hero */}
       <section className="border-b border-[#8FA49D]/30">
@@ -67,7 +67,7 @@ export default function Textbook() {
                 </div>
                 <div className="space-y-1">
                   <p className="text-sm font-medium text-[#CDDACA]">Bijan Mazaheri</p>
-                  <p className="text-xs text-[#8FA49D]">Free PDF · 150 pages</p>
+                  <p className="text-xs text-[#8FA49D]">Free PDF · 153 pages</p>
                 </div>
               </div>
             </motion.div>

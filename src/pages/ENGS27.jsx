@@ -1,17 +1,33 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Download } from "lucide-react";
 import PageMeta from "../components/shared/PageMeta";
 import { engs27 } from "../components/data/courses/engs27";
 import { engs27Demos, demoPath } from "../courses/engs27";
+
+const NOTES_URL = "/ENGS_27_Notes.pdf";
+
+// Chapters of the course notes (from the PDF's table of contents).
+const noteChapters = [
+  { num: "0", title: "About This Course" },
+  { num: "1", title: "Sets, Logic, Proofs, and Counting" },
+  { num: "2", title: "Probability" },
+  { num: "3", title: "Information and Coding" },
+  { num: "4", title: "Graphs and Random Graphs" },
+  { num: "5", title: "Regular Languages and Automata" },
+  { num: "6", title: "Markov Chains" },
+  { num: "7", title: "Continuous Limits" },
+  { num: "8", title: "Looking Ahead: queues, Bayesian networks, neural networks" },
+  { num: "9", title: "Looking Back" },
+];
 
 export default function ENGS27() {
   return (
     <div className="bg-[#CDDACA] min-h-screen">
       <PageMeta
         title={`${engs27.number}: ${engs27.title} | Bijan Mazaheri`}
-        description="ENGS 27, Discrete and Probabilistic Systems, at Dartmouth: interactive simulations of random graphs, queues, cellular automata, the Ising model and Hopfield networks."
+        description="ENGS 27, Discrete and Probabilistic Systems, at Dartmouth: free course notes and interactive simulations of random graphs, queues, cellular automata, the Ising model and Hopfield networks."
       />
       <section className="border-b border-[#8FA49D]/30">
         <div className="max-w-4xl mx-auto px-6 py-12 md:py-16 space-y-5">
@@ -32,6 +48,44 @@ export default function ENGS27() {
             </div>
           </div>
           <p className="text-[#3a525c] leading-relaxed max-w-3xl">{engs27.description}</p>
+        </div>
+      </section>
+
+      <section className="border-b border-[#8FA49D]/30">
+        <div className="max-w-4xl mx-auto px-6 py-12 md:py-16 space-y-6">
+          <div className="space-y-2">
+            <h2 className="text-2xl font-bold tracking-tight text-[#243336]">Course notes</h2>
+            <p className="text-[#3a525c] leading-relaxed max-w-3xl">
+              The full notes for the course, written from the lectures. Free PDF · 166 pages.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={NOTES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#B26450] text-white rounded-full text-sm font-medium hover:bg-[#9d5644] transition-colors shadow-sm"
+            >
+              <BookOpen className="w-4 h-4" />
+              Read in Browser
+            </a>
+            <a
+              href={NOTES_URL}
+              download
+              className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#243336] rounded-full text-sm font-medium text-[#243336] hover:bg-[#243336] hover:text-white transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              Download PDF
+            </a>
+          </div>
+          <ol className="grid sm:grid-cols-2 gap-x-8 gap-y-2 pt-2">
+            {noteChapters.map((ch) => (
+              <li key={ch.num} className="flex items-baseline gap-3 text-sm">
+                <span className="font-mono text-[#B26450] w-4 shrink-0 text-right">{ch.num}</span>
+                <span className="text-[#3a525c]">{ch.title}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
