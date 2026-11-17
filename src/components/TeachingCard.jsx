@@ -54,12 +54,12 @@ const TeachingCard = ({ course, index = 0 }) => {
       {hasDownloads && (
         <div className="flex gap-3 pt-1">
           {downloads.notes && (
-            <a href={downloads.notes} download className="text-sm px-3 py-1.5 rounded-md border border-[#B26450] text-[#B26450] hover:bg-[#B26450] hover:text-white transition-colors">
+            <a href={downloads.notes} target="_blank" rel="noopener noreferrer" className="text-sm px-3 py-1.5 rounded-md border border-[#B26450] text-[#B26450] hover:bg-[#B26450] hover:text-white transition-colors">
               Course Notes
             </a>
           )}
           {downloads.homeworks && (
-            <a href={downloads.homeworks} download className="text-sm px-3 py-1.5 rounded-md border border-[#B26450] text-[#B26450] hover:bg-[#B26450] hover:text-white transition-colors">
+            <a href={downloads.homeworks} target="_blank" rel="noopener noreferrer" className="text-sm px-3 py-1.5 rounded-md border border-[#B26450] text-[#B26450] hover:bg-[#B26450] hover:text-white transition-colors">
               Homeworks
             </a>
           )}
