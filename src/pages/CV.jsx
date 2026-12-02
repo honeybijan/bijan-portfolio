@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { cvData } from "@/components/data/cvData";
 import { Download, Mail, MapPin, Phone, Globe, Github } from "lucide-react";
+import OrcidIcon from "@/components/shared/OrcidIcon";
 
 export default function CV() {
   return (
@@ -33,6 +34,12 @@ export default function CV() {
                 <Github className="w-4 h-4" />
                 <a href={`https://${cvData.contact.github}`} target="_blank" rel="noopener noreferrer" className="hover:text-[#B26450]">
                   {cvData.contact.github}
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <OrcidIcon className="w-4 h-4" />
+                <a href={`https://orcid.org/${cvData.contact.orcid}`} target="_blank" rel="noopener noreferrer" className="hover:text-[#B26450]">
+                  ORCID {cvData.contact.orcid}
                 </a>
               </div>
               <div className="flex items-center gap-2">

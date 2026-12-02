@@ -7,6 +7,7 @@ export const cvData = {
     website: "cedarlab.dartmouth.edu",
     email: "bijan.h.mazaheri@dartmouth.edu",
     github: "github.com/honeybijan",
+    orcid: "0009-0008-4063-5904",
     location: "Hanover, NH",
     phone: "(781) 985-0881",
   },

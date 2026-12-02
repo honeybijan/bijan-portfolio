@@ -1,5 +1,6 @@
 import React from "react";
 import { Github, Linkedin, Twitter, Mail, GraduationCap } from "lucide-react";
+import OrcidIcon from "../shared/OrcidIcon";
 
 const socialLinks = [
   { icon: Mail, href: "mailto:bijan.h.mazaheri@dartmouth.edu", label: "Email" },
@@ -7,6 +8,7 @@ const socialLinks = [
   { icon: Github, href: "https://github.com/honeybijan", label: "GitHub" },
   { icon: Linkedin, href: "https://www.linkedin.com/in/bijan-mazaheri-422b36111/", label: "LinkedIn" },
   { icon: GraduationCap, href: "https://scholar.google.com/citations?user=DXEdM48AAAAJ", label: "Google Scholar" },
+  { icon: OrcidIcon, href: "https://orcid.org/0009-0008-4063-5904", label: "ORCID" },
 ];
 
 export default function Footer() {
