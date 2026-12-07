@@ -12,7 +12,7 @@ export const cvData = {
     phone: "(781) 985-0881",
   },
 
-  summary: "I am interested in the information theory of causality, mixture models, experimental design, and artificial intelligence. I am motivated by applications in defense and biology.",
+  summary: "I am interested in the information theory of causality, experimental design, and artificial intelligence.",
 
   education: [
     {
@@ -146,7 +146,7 @@ export const cvData = {
       type: "Instructor",
       course: "Discrete and Probabilistic Systems",
       institution: "Dartmouth Engineering",
-      period: "Summer 2025",
+      period: "Summer 2025, Fall 2026",
     },
     {
       type: "Instructor",
