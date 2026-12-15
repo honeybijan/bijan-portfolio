@@ -53,6 +53,7 @@ export const cvData = {
       location: "Hanover, NH",
       period: "Jan 2025 – Present",
       affiliations: [
+        "Adjunct - Department of Computer Science",
         "Affiliate - Quantitative and Biological Sciences",
         "Affiliate - Computational Science and Modeling Program",
       ],
